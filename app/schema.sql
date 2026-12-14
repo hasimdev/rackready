@@ -59,6 +59,7 @@ CREATE TABLE milestones (
     name        TEXT NOT NULL,
     supplier_id TEXT NOT NULL REFERENCES suppliers (id),
     due_date    TEXT NOT NULL CHECK (date(due_date) IS due_date),
+    done        INTEGER NOT NULL DEFAULT 0 CHECK (done IN (0, 1)),
     UNIQUE (id, cluster_id)
 ) STRICT;
 

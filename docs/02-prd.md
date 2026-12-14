@@ -47,14 +47,18 @@ The product measure is the share of pods that go live by their target date. Vers
 ### Must have
 
 **R1. Go-live date.** As a TPM, I can see when each pod goes live and what is holding it up.
-- The date is the latest of all parts, building handover and power, plus install time.
+- The date is the latest of all parts, building handover and power, plus 17 days to install.
+- The TPM sees a separate date for racking, cabling and burn-in.
 - Parts at a site go to pod 1 first, then pod 2, and so on.
-- If not enough parts are on order, the pod shows "no date" and names the part.
+- If not enough parts are on order, the pod shows "no date" and names the part. Its delay cost is reported as unknown.
+- An order or milestone whose date has passed is marked overdue, and the plan assumes it arrives today.
 
 **R2. Next blocker.** As a TPM, I can see how many days fixing the blocker gains before the next one takes over.
 
-**R3. Supplier email.** As a planner, I can turn a supplier's email into a proposed date change.
-- The proposal shows the exact sentence it came from.
+**R3. Supplier email.** As a planner, I can turn a supplier's email into proposed date changes.
+- One email can change several orders. Each change is checked and approved separately.
+- A supplier can delay part of an order. The rest keeps its date.
+- Each change shows the exact sentence it came from.
 - "Two weeks late" counts from the promised date or the email date, whichever the supplier means. If that is unclear, the planner picks from both dates.
 - An email from the wrong domain can't be approved.
 - A repeated email creates nothing new.
@@ -65,6 +69,7 @@ The product measure is the share of pods that go live by their target date. Vers
 - Clicking Approve twice has the same result as clicking once.
 
 **R5. Swaps.** As a planner, I can see when another site could give us parts now and be paid back from our late order.
+- A swap includes the days the parts spend in transit.
 - A swap never makes the giving site late.
 - Stock marked as reserved is never offered.
 
@@ -91,9 +96,9 @@ All figures are from the sample data, at $2.50 per GPU hour.
 
 1. Dallas is on plan. Columbus is 17 days late because of a cooling unit.
 2. Lumenar emails that PO-4417, 1,536 optics for Dallas, will be three weeks late.
-3. RackReady shows that Dallas pod 2 slips 17 days and pods 3 and 4 slip 3 days. The total delay cost across both sites is $691,200.
+3. RackReady shows that Dallas pod 2 slips 17 days and pods 3 and 4 slip 3 days. Together with Columbus, that is 40 late pod-days. At 288 GPUs per pod, 24 hours a day and $2.50 an hour, the delay costs $691,200.
 4. The planner approves the change, and a Jira ticket is created.
-5. Phoenix has optics and cooling units it can't use until its power is on in March. Two swaps costing $20,000 bring every pod back to its target date.
+5. Phoenix has optics and cooling units it can't use until its power is on in March. Swapping 1,536 optics costs $6,000 and takes 4 days. Swapping one cooling unit costs $14,000 and takes 5 days. Together, for $20,000, they bring every pod back to its target date.
 
 ## What we haven't proved
 
@@ -117,10 +122,11 @@ Listed with the riskiest first.
 
 ## Simplifications
 
+- Each pod is 288 GPUs: 4 racks of 72. All pods in a cluster are the same.
 - Every pod takes 17 days to install: 6 to rack, 4 to cable and 7 for burn-in. Crew limits and weekends are ignored.
-- All pods in a cluster are the same.
+- Racking starts only when every part is on site. In practice optics could arrive as late as the start of cabling, so a delay caused by optics can look up to 6 days longer than it would be. Version 2 will tie each part to the step that needs it.
 - A late building handover doesn't push back the power date by itself.
-- Moving parts has a flat cost, whatever the quantity or distance.
+- Moving a part between sites has a fixed cost and takes a fixed 3 to 6 days, depending on the part. Quantity and distance are ignored.
 
 ## Decisions
 

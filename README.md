@@ -2,7 +2,7 @@
 
 RackReady shows which part is delaying a GPU cluster and what each fix would gain.
 
-Status: in development. The database, sample data and a draft PRD are in place. The date engine in `app/` is an early draft, and there is no user interface yet.
+Status: in development. The PRD, database and date engine are done and tested. Swaps and ranked fixes are next, and there is no user interface yet.
 
 All companies, prices, dates and quantities in this repo are made up.
 
@@ -20,5 +20,16 @@ All companies, prices, dates and quantities in this repo are made up.
 - [Market research](docs/01-market-research.md)
 - [PRD](docs/02-prd.md)
 - [Data model](docs/03-data-model.md)
+- [How go-live dates are worked out](docs/04-date-engine.md)
+
+## Try it
+
+```bash
+pip install -r requirements.txt
+python -m app.report
+python -m app.report --delay PO-4417 21
+```
+
+The second report shows what happens if an order is 21 days late. It doesn't save anything.
 
 Built with Claude Code.

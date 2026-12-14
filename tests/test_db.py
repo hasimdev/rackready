@@ -6,7 +6,7 @@ import pytest
 
 from app import db
 from app.engine import delay_cost, schedule
-from app.options import find_fixes
+from app.options import apply_fix, find_fixes
 
 
 @pytest.fixture
@@ -109,3 +109,16 @@ def test_bad_file_names_the_line_and_leaves_no_database(tmp_path):
     with pytest.raises(db.BadData, match=r"order_lines.csv, line 4"):
         db.create(target, folder)
     assert not target.exists()
+
+
+def test_swapped_parts_take_time_to_arrive(con):
+    """Optics take 4 days from Phoenix and the cooling unit takes 5. Both still arrive in time."""
+    con.execute("UPDATE order_lines SET promised_date = '2027-01-29' WHERE po_number = 'PO-4417'")
+    s = db.load_state(con)
+    swaps = [f for f in find_fixes(s) if f.donor == "PHX-1"]
+    assert sorted((f.part, f.cost) for f in swaps) == [("cdu", 14000), ("optic", 6000)]
+    for f in swaps:
+        s = apply_fix(s, f)
+    assert {l.part: l.due for l in s.lines if l.moved_by_us} == {
+        "optic": date(2026, 12, 18), "cdu": date(2026, 12, 19)}
+    assert delay_cost(s, schedule(s)) == 0

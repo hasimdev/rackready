@@ -18,7 +18,6 @@ class Supplier(BaseModel):
     id: str
     name: str
     email_domain: str
-    slip_history: list[int] = Field(default_factory=list)  # v2: needs real delivery records
 
 
 class Gate(BaseModel):
@@ -28,6 +27,7 @@ class Gate(BaseModel):
     supplier: str
     due: date
     pods: list[int]
+    done: bool = False
 
 
 class Cluster(BaseModel):

@@ -104,7 +104,7 @@ def load_state(con: sqlite3.Connection) -> State:
                   "JOIN milestone_pods p ON p.milestone_id = m.id GROUP BY m.id ORDER BY m.rowid"):
         clusters[r["cluster_id"]].gates.append(Gate(
             id=r["id"], name=r["name"], supplier=r["supplier_id"], due=r["due_date"],
-            pods=sorted(json.loads(r["pods"]))))
+            done=bool(r["done"]), pods=sorted(json.loads(r["pods"]))))
     return State.model_validate(dict(
         as_of=settings["as_of"], gpu_hour_value=float(settings["gpu_hour_value"]),
         install_steps=[InstallStep(name=r["name"], days=r["days"])

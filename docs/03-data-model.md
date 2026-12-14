@@ -34,6 +34,7 @@ Three tables stand alone: `settings`, `install_steps` and `history`.
 | `tickets` uses the change ID as its key | The database can't hold two tickets for one change |
 | A change can be approved only from "ready", and only once | The rule holds even if the app has a bug |
 | `history` rows can't be edited or deleted through the database | The record of who decided what stays complete |
+| A milestone has a `done` mark | A date in the past doesn't prove the work was finished |
 | Reserved stock needs a reason | People can see why a swap wasn't offered |
 
 ## Why SQLite
