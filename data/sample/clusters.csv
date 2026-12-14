@@ -1,0 +1,4 @@
+id,name,gpus_per_pod
+DAL-1,Dallas,288
+PHX-1,Phoenix,288
+CMH-1,Columbus,288

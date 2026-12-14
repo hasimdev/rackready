@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+.env
+*.db
+.streamlit/secrets.toml
+
+# Working notes, not part of the public project
+docs/00-plan.md

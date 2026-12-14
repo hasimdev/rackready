@@ -1,0 +1,11 @@
+id,cluster_id,kind,name,supplier_id,due_date
+DAL-1-handover-a,DAL-1,handover,"Building handover, pods 1-2",meridian,2026-12-14
+DAL-1-power-a,DAL-1,power,"Power on, pods 1-2",ostrava,2026-12-18
+DAL-1-handover-b,DAL-1,handover,"Building handover, pods 3-4",meridian,2027-01-08
+DAL-1-power-b,DAL-1,power,"Power on, pods 3-4",ostrava,2027-01-22
+PHX-1-handover-a,PHX-1,handover,"Building handover, pod 1",meridian,2027-02-12
+PHX-1-power-a,PHX-1,power,"Power on, pod 1",ostrava,2027-03-12
+PHX-1-handover-b,PHX-1,handover,"Building handover, pods 2-3",meridian,2027-03-05
+PHX-1-power-b,PHX-1,power,"Power on, pods 2-3",ostrava,2027-04-09
+CMH-1-handover-a,CMH-1,handover,"Building handover, pods 1-2",meridian,2026-12-21
+CMH-1-power-a,CMH-1,power,"Power on, pods 1-2",ostrava,2027-01-08

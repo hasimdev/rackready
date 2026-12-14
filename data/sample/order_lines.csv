@@ -1,0 +1,12 @@
+id,po_number,supplier_id,part_id,cluster_id,qty,original_date,promised_date,expedite_days,expedite_cost
+PO-4402/1,PO-4402,corvane,gpu_rack,DAL-1,8,2027-01-15,2027-01-15,,
+PO-4409/1,PO-4409,halden,leaf,DAL-1,16,2027-01-13,2027-01-13,,
+PO-4417/1,PO-4417,lumenar,optic,DAL-1,1536,2027-01-08,2027-01-08,6,52000
+PO-4421/1,PO-4421,thermiq,cdu,DAL-1,2,2027-01-20,2027-01-20,,
+PO-4425/1,PO-4425,corvane,gpu_rack,PHX-1,8,2027-03-05,2027-03-05,,
+PO-4426/1,PO-4426,halden,leaf,PHX-1,16,2027-02-26,2027-02-26,,
+PO-4427/1,PO-4427,ostrava,busway,PHX-1,16,2027-02-19,2027-02-19,,
+PO-4431/1,PO-4431,thermiq,cdu,CMH-1,2,2027-01-15,2027-02-05,12,38000
+PO-4433/1,PO-4433,halden,leaf,CMH-1,16,2027-01-15,2027-01-15,5,9000
+PO-4436/1,PO-4436,corvane,gpu_rack,CMH-1,4,2027-01-29,2027-01-29,,
+PO-4438/1,PO-4438,lumenar,optic,CMH-1,512,2027-01-29,2027-01-29,,
