@@ -31,8 +31,19 @@ class BadData(ValueError):
     """A row in a CSV file breaks one of the rules in schema.sql."""
 
 
+SCHEMA_VERSION = 2
+
+
+class OldDatabase(Exception):
+    """The file was made by an earlier version of schema.sql."""
+
+
 def connect(path: Path | str) -> sqlite3.Connection:
     con = sqlite3.connect(path)
+    version = con.execute("PRAGMA user_version").fetchone()[0]
+    if version != SCHEMA_VERSION and con.execute("SELECT count(*) FROM sqlite_master").fetchone()[0]:
+        con.close()
+        raise OldDatabase(f"{path} was made by an earlier version. Run: python -m app.db --reset")
     con.row_factory = sqlite3.Row
     con.execute("PRAGMA foreign_keys = ON")  # SQLite leaves this off unless asked
     return con

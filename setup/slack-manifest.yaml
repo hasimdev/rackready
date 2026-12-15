@@ -1,0 +1,19 @@
+# Paste this at https://api.slack.com/apps > Create New App > From a manifest
+display_information:
+  name: RackReady
+  description: Supplier date changes for a planner to approve or reject
+features:
+  bot_user:
+    display_name: RackReady
+    always_online: false
+oauth_config:
+  scopes:
+    bot:
+      - chat:write          # post and update cards
+      - chat:write.public   # post in a public channel without being invited
+settings:
+  interactivity:
+    is_enabled: true
+  socket_mode_enabled: true   # this computer connects out to Slack, so no public address is needed
+  org_deploy_enabled: false
+  token_rotation_enabled: false

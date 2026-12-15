@@ -3,15 +3,15 @@ from __future__ import annotations
 
 import json
 import os
-from datetime import date
+from datetime import date, datetime
 
 import pandas as pd
 import streamlit as st
 from dotenv import load_dotenv
 
 from app import db
+from app.decisions import effect_of
 from app.emails import Email, receive, with_change
-from app.engine import delay_cost, schedule
 from app.readers import READERS, ReadFailed
 from app.wording import day, days, text_money
 from evals.run import load_cases
@@ -48,6 +48,7 @@ def pick_sample() -> None:
 def open_earlier() -> None:
     if rows := st.session_state.earlier["selection"]["rows"]:
         st.session_state.opened = st.session_state.earlier_ids[rows[0]]
+        st.session_state.redraw = True
 
 
 con = db.connect(open_db())
@@ -84,70 +85,117 @@ with left:
             st.session_state.opened = None
             st.error(f"{e} Nothing was saved.", icon=":material/error:")
 
-with right:
-    if not st.session_state.opened:
+def effect_table(effect: dict) -> None:
+    if not effect["pods"]:
+        st.write("No go-live date moves. Something else is holding those pods up for longer.")
+        return
+    as_date = lambda d: d and date.fromisoformat(d)
+    st.dataframe(pd.DataFrame([{"Pod": p["pod"], "Live before": as_date(p["before"]), "Live after": as_date(p["after"]),
+                                "Target": as_date(p["target"]), "Days late": p["late_after"]} for p in effect["pods"]]),
+                 hide_index=True)
+    extra = effect["cost_after"] - effect["cost_before"]
+    st.write(f"Delay cost goes {'up' if extra > 0 else 'down'} by **{text_money(abs(extra))}**." if round(extra)
+             else "Delay cost stays the same.")
+
+
+def show_change(con, state, c) -> None:
+    lines = [l for l in state.lines if l.po == c["po_number"] and not l.moved_by_us]
+    with st.container(border=True):
+        with st.container(horizontal=True, horizontal_alignment="distribute", vertical_alignment="center"):
+            st.text(c["po_number"] or "No order number")
+            label, icon, color = STATUS[c["status"]]
+            st.badge(label, icon=icon, color=color)
+        if lines:
+            ordered = sum(l.qty for l in lines)
+            whole = "" if not c["qty"] or c["qty"] == ordered else f" of {ordered:,}"
+            st.caption(f"{c['qty'] or ordered:,}{whole} x {state.parts[lines[0].part].name} for {state.clusters[lines[0].site].name}")
+        if c["proposed_date"] and lines:
+            due = max(l.due for l in lines)
+            moved = (date.fromisoformat(c["proposed_date"]) - due).days
+            if c["status"] == "approved":
+                st.write(f"Moved to **{full(c['proposed_date'])}**")
+            else:
+                st.write(f"From {full(due)} to **{full(c['proposed_date'])}**"
+                         + (f", {days(abs(moved))} {'later' if moved > 0 else 'earlier'}" if moved else ""))
+        if c["shift_amount"] is not None:
+            unit = c["shift_unit"].replace("_", " ")
+            unit = unit.removesuffix("s") if abs(c["shift_amount"]) == 1 else unit
+            st.caption(f"The email says {abs(c['shift_amount'])} {unit}, counted from {SHIFT_FROM[c['counted_from']]}.")
+        if options := json.loads(c["date_options"]):
+            st.write("It could be " + " or ".join(f"**{full(d)}**" for d in options) + ".")
+        st.code(" ".join(c["quote"].split()), language=None, wrap_lines=True)
+        for problem in json.loads(c["problems"]):
+            st.text(f"{problem}.")
+        if c["decided_by"]:
+            when = datetime.fromisoformat(c["decided_at"]).astimezone()
+            st.text(f"{STATUS[c['status']][0]} by {c['decided_by']}, {day(when)} at {when:%H:%M}")
+        if ticket := con.execute("SELECT * FROM tickets WHERE change_id = ?", (c["id"],)).fetchone():
+            if ticket["status"] == "created":
+                st.text(f"Jira ticket {ticket['jira_key']}")
+            elif ticket["status"] == "failed":
+                st.text(f"Jira ticket not created yet. {ticket['last_error']}. It will be tried again.")
+            else:
+                st.text("Jira ticket waiting")
+
+
+@st.fragment(run_every=3)  # so a decision made in Slack shows up here by itself
+def show_result() -> None:
+    con = db.connect(open_db())
+    try:
+        state = db.load_state(con)
         st.subheader("What it changes", anchor=False)
-        st.write("Read an email to see the result here.")
-    elif email := con.execute("SELECT * FROM emails WHERE id = ?", (st.session_state.opened,)).fetchone():
+        email = con.execute("SELECT * FROM emails WHERE id = ?", (st.session_state.opened,)).fetchone()
+        if not email:
+            st.write("Read an email to see the result here.")
+            return
         changes = con.execute("SELECT * FROM changes WHERE email_id = ? ORDER BY id", (email["id"],)).fetchall()
-        st.subheader("What it changes", anchor=False)
         # Anything from the email goes through st.text or st.code, so a link in a fake email is never clickable.
         st.text(f"{email['subject']}\nFrom {email['sender']}, {full(email['sent_date'])}")
         if not changes:
             st.write("No date change found.")
         for c in changes:
-            with st.container(border=True):
-                lines = [l for l in state.lines if l.po == c["po_number"]]
-                with st.container(horizontal=True, horizontal_alignment="distribute", vertical_alignment="center"):
-                    st.text(c["po_number"] or "No order number")
-                    label, icon, color = STATUS[c["status"]]
-                    st.badge(label, icon=icon, color=color)
-                if lines:
-                    amount = f"{c['qty'] or sum(l.qty for l in lines):,}"
-                    whole = "" if not c["qty"] or c["qty"] == sum(l.qty for l in lines) else f" of {sum(l.qty for l in lines):,}"
-                    st.caption(f"{amount}{whole} x {state.parts[lines[0].part].name} for {state.clusters[lines[0].site].name}")
-                if c["proposed_date"] and lines:
-                    moved = (date.fromisoformat(c["proposed_date"]) - max(l.due for l in lines)).days
-                    way = f", {days(abs(moved))} {'later' if moved > 0 else 'earlier'}" if moved else ""
-                    st.write(f"From {full(max(l.due for l in lines))} to **{full(c['proposed_date'])}**{way}")
-                if c["shift_amount"] is not None:
-                    unit = c["shift_unit"].replace("_", " ").removesuffix("" if abs(c["shift_amount"]) != 1 else "s")
-                    st.caption(f"The email says {abs(c['shift_amount'])} {unit}, counted from {SHIFT_FROM[c['counted_from']]}.")
-                if options := json.loads(c["date_options"]):
-                    st.write("It could be " + " or ".join(f"**{full(d)}**" for d in options) + ".")
-                st.code(" ".join(c["quote"].split()), language=None, wrap_lines=True)
-                for problem in json.loads(c["problems"]):
-                    st.text(f"{problem}.")
+            show_change(con, state, c)
         if ready := [c for c in changes if c["status"] == "ready"]:
             after = state
             for c in ready:
                 after = with_change(after, c["po_number"], date.fromisoformat(c["proposed_date"]), c["qty"])
-            was, then = schedule(state), schedule(after)
-            rows = [{"Pod": f"{state.clusters[k].name} {a.number}", "Live now": a.live, "Live after": b.live,
-                     "Target": b.target, "Days late": b.days_late}
-                    for k in was for a, b in zip(was[k], then[k]) if a.live != b.live]
             st.subheader("If you approve " + ("this" if len(ready) == 1 else f"these {len(ready)}"), anchor=False)
-            if rows:
-                st.dataframe(pd.DataFrame(rows), hide_index=True)
-                extra = delay_cost(after, then) - delay_cost(state, was)
-                if round(extra):
-                    st.write(f"Delay cost goes {'up' if extra > 0 else 'down'} by **{text_money(abs(extra))}**.")
-                else:
-                    st.write("Delay cost stays the same.")
-            else:
-                st.write("No go-live date moves. Something else is holding those pods up for longer.")
+            effect_table(effect_of(state, after))
+            st.caption("Approve or reject it in Slack.")
+        for c in changes:
+            if c["status"] == "approved":
+                st.subheader(f"What approving {c['po_number']} did", anchor=False)
+                effect_table(json.loads(c["effect"]))
+    finally:
+        con.close()
+
+
+with right:
+    show_result()
 
 # ---------------------------------------------------------------- earlier emails
 
-earlier = con.execute(
-    "SELECT e.id, e.sent_date, e.sender, e.subject, json_group_array(c.status) FILTER (WHERE c.id IS NOT NULL) AS statuses "
-    "FROM emails e LEFT JOIN changes c ON c.email_id = e.id GROUP BY e.id ORDER BY e.id DESC").fetchall()
-con.close()
-if earlier:
+@st.fragment(run_every=3)
+def show_earlier() -> None:
+    if st.session_state.pop("redraw", False):
+        st.rerun()  # the result is in the other part of the page
+    con = db.connect(open_db())
+    try:
+        earlier = con.execute(
+            "SELECT e.id, e.sent_date, e.sender, e.subject, json_group_array(c.status) FILTER (WHERE c.id IS NOT NULL) AS statuses "
+            "FROM emails e LEFT JOIN changes c ON c.email_id = e.id GROUP BY e.id ORDER BY e.id DESC").fetchall()
+    finally:
+        con.close()
+    if not earlier:
+        return
     st.subheader("Emails read so far", anchor=False)
+    st.caption("Select a row to open it.")
     table = pd.DataFrame([{"Sent": date.fromisoformat(r["sent_date"]), "From": r["sender"], "Subject": r["subject"],
                            "Result": ", ".join(STATUS[s][0] for s in json.loads(r["statuses"])) or "No change"}
                           for r in earlier])
-    st.caption("Select a row to open it.")
-    st.dataframe(table, hide_index=True, key="earlier", on_select=open_earlier, selection_mode="single-row")
     st.session_state.earlier_ids = [r["id"] for r in earlier]
+    st.dataframe(table, hide_index=True, key="earlier", on_select=open_earlier, selection_mode="single-row")
+
+
+con.close()
+show_earlier()

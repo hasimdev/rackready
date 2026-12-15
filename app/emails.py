@@ -149,10 +149,17 @@ def po_key(text: str | None) -> str:
     return re.sub(r"[^A-Z0-9]", "", (text or "").upper()).removeprefix("PO")
 
 
+def domain_of(sender: str) -> str:
+    return parseaddr(sender)[1].rpartition("@")[2].lower()
+
+
+def supplier_of(state: State, sender: str):
+    return next((s for s in state.suppliers.values() if s.email_domain.lower() == domain_of(sender)), None)
+
+
 def check(state: State, email: Email, reading: Reading) -> list[Change]:
     """Work out each date and list everything a person has to look at. A claim that changes nothing is dropped."""
-    domain = parseaddr(email.sender)[1].rpartition("@")[2].lower()
-    supplier = next((s for s in state.suppliers.values() if s.email_domain.lower() == domain), None)
+    domain, supplier = domain_of(email.sender), supplier_of(state, email.sender)
     orders = {}
     for line in state.lines:
         if not line.moved_by_us:

@@ -18,6 +18,8 @@ erDiagram
     clusters ||--o{ order_lines : receives
     emails ||--o{ changes : asks_for
     changes ||--o| tickets : creates
+    changes ||--o| slack_cards : shown_on
+    changes ||--o| notices : warns_with
 ```
 
 Three tables stand alone: `settings`, `install_steps` and `history`.
@@ -34,6 +36,8 @@ Three tables stand alone: `settings`, `install_steps` and `history`.
 | `tickets` uses the change ID as its key | The database can't hold two tickets for one change |
 | A change from a wrong sender is "blocked" for good | Nobody can approve a fake email, even by mistake |
 | A delay is stored as a number and a unit, such as 3 weeks | Code works out the date, and we can show what the supplier wrote |
+| A decision is saved before Slack or Jira hears about it | Either one can be down and nothing is lost |
+| `slack_cards` remembers what each card shows | The worker can tell which cards are out of date and update only those |
 | A change can be approved only from "ready", and only once | The rule holds even if the app has a bug |
 | `history` rows can't be edited or deleted through the database | The record of who decided what stays complete |
 | A milestone has a `done` mark | A date in the past doesn't prove the work was finished |

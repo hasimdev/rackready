@@ -77,7 +77,7 @@ with st.sidebar:
     st.subheader("Cost of delay")
     rate = st.number_input("Value of one GPU hour ($)", 0.10, 50.0, saved.gpu_hour_value, 0.25, format="%.2f",
                            help="Used to price late days. The default is below public rental rates.")
-    st.caption("Nothing here is saved. Every company, price and date is made up.")
+    st.caption("What you try here isn't saved. Every company, price and date is made up.")
 
 state = saved.model_copy(update={"gpu_hour_value": rate})
 if po:

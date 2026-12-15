@@ -4,7 +4,7 @@ import pytest
 import streamlit as st
 from streamlit.testing.v1 import AppTest
 
-from app import db
+from app import db, decisions
 
 ROOT = Path(__file__).resolve().parent.parent
 APP = str(ROOT / "streamlit_app.py")
@@ -60,6 +60,13 @@ def test_reading_supplier_emails():
     assert "Ready to approve" in text and "Dallas 2" in list(at.dataframe[0].value["Pod"])
     press(at, "Read email")
     assert "read before" in at.info[0].value
+    con = db.connect(db.DEFAULT_DB)
+    decisions.approve(con, 1, "abu (U1)")     # as if it was approved in Slack
+    con.close()
+    at.run()
+    text = " ".join(x.value for x in [*at.markdown, *at.text])
+    assert "Approved by abu (U1)" in text and "Jira ticket waiting" in text and "Moved to **29 Jan 2027**" in text
+    assert "What approving PO-4417 did" in [s.value for s in at.subheader]
     text = read_email(at, 36)
     assert "Blocked" in text and "lumenar-orders.example isn't a supplier's email domain" in text
     assert "If you approve" not in " ".join(s.value for s in at.subheader)

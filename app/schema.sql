@@ -1,3 +1,5 @@
+PRAGMA user_version = 2;  -- raise this when a table changes, so an old database file is noticed
+
 -- RackReady tables. Dates are ISO text (YYYY-MM-DD). The check uses IS, because = gives NULL for a
 -- malformed date and SQLite lets a NULL check pass.
 
@@ -130,6 +132,7 @@ CREATE TABLE changes (
                   CHECK (status IN ('needs_review', 'ready', 'blocked', 'approved', 'rejected')),
     decided_by    TEXT,
     decided_at    TEXT,
+    effect        TEXT CHECK (json_valid(effect)),        -- what approving it did to go-live dates
     CHECK ((shift_amount IS NULL) = (shift_unit IS NULL)),
     CHECK ((shift_amount IS NULL) = (counted_from IS NULL)),
     CHECK (status NOT IN ('ready', 'approved') OR proposed_date IS NOT NULL),
@@ -138,8 +141,10 @@ CREATE TABLE changes (
 
 CREATE TABLE tickets (
     change_id INTEGER PRIMARY KEY REFERENCES changes (id), -- one ticket per change, at most
+    label     TEXT NOT NULL UNIQUE,                        -- put on the Jira ticket, so we can find it again
     status    TEXT NOT NULL DEFAULT 'waiting' CHECK (status IN ('waiting', 'created', 'failed')),
     attempts  INTEGER NOT NULL DEFAULT 0,
+    next_try  REAL NOT NULL DEFAULT 0,                     -- seconds since 1970. A failed ticket is tried again.
     jira_key  TEXT,
     last_error TEXT,
     CHECK (status <> 'created' OR jira_key IS NOT NULL)
@@ -152,6 +157,20 @@ BEGIN SELECT RAISE(ABORT, 'this change cannot move to that status'); END;
 
 CREATE TRIGGER original_date_is_fixed BEFORE UPDATE OF original_date ON order_lines
 BEGIN SELECT RAISE(ABORT, 'the original date never changes'); END;
+
+-- What is on Slack. The worker posts or updates a message when its content no longer matches.
+CREATE TABLE slack_cards (
+    change_id INTEGER PRIMARY KEY REFERENCES changes (id),
+    channel   TEXT NOT NULL,
+    ts        TEXT NOT NULL,
+    shown     TEXT NOT NULL
+) STRICT;
+
+-- Messages to the TPM about a cluster that became later. Saved with the approval, then sent.
+CREATE TABLE notices (
+    change_id INTEGER PRIMARY KEY REFERENCES changes (id),
+    sent_at   TEXT
+) STRICT;
 
 -- Everything that happened, in order ---------------------------------------
 

@@ -88,9 +88,9 @@ def test_same_email_and_second_ticket_are_refused(con):
     cid = add_change(con)
     with pytest.raises(sqlite3.IntegrityError):
         add_change(con)
-    con.execute("INSERT INTO tickets (change_id) VALUES (?)", (cid,))
+    con.execute("INSERT INTO tickets (change_id, label) VALUES (?, hex(randomblob(4)))", (cid,))
     with pytest.raises(sqlite3.IntegrityError):
-        con.execute("INSERT INTO tickets (change_id) VALUES (?)", (cid,))
+        con.execute("INSERT INTO tickets (change_id, label) VALUES (?, hex(randomblob(4)))", (cid,))
 
 
 def test_bad_file_names_the_line_and_leaves_no_database(tmp_path):
