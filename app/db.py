@@ -8,6 +8,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import os
 import sqlite3
 import sys
 from datetime import date
@@ -18,7 +19,7 @@ from .models import Cluster, Expedite, Gate, InstallStep, Part, PoLine, State, S
 ROOT = Path(__file__).resolve().parent.parent
 SCHEMA = Path(__file__).with_name("schema.sql")
 SAMPLE = ROOT / "data" / "sample"
-DEFAULT_DB = ROOT / "rackready.db"
+DEFAULT_DB = Path(os.environ.get("RACKREADY_DB", ROOT / "rackready.db"))
 
 # Parents before children, so every reference exists when its row is added.
 LOAD_ORDER = ["settings", "suppliers", "parts", "clusters", "pods", "cluster_parts", "install_steps",

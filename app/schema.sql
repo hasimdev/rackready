@@ -119,16 +119,19 @@ CREATE TABLE changes (
     po_number     TEXT,                                   -- as written in the email
     qty           INTEGER CHECK (qty > 0),                -- empty means the whole order
     stated_date   TEXT CHECK (date(stated_date) IS stated_date),
-    shift_days    INTEGER,
+    shift_amount  INTEGER,                                -- 3 in "three weeks late", negative if earlier
+    shift_unit    TEXT CHECK (shift_unit IN ('days', 'business_days', 'weeks', 'months')),
     counted_from  TEXT CHECK (counted_from IN ('promised_date', 'email_date', 'unclear')),
     quote         TEXT NOT NULL,
     proposed_date TEXT CHECK (date(proposed_date) IS proposed_date),  -- worked out by code
+    date_options  TEXT NOT NULL DEFAULT '[]' CHECK (json_valid(date_options)),  -- for a person to pick from
     problems      TEXT NOT NULL DEFAULT '[]' CHECK (json_valid(problems)),
     status        TEXT NOT NULL DEFAULT 'needs_review'
-                  CHECK (status IN ('needs_review', 'ready', 'approved', 'rejected')),
+                  CHECK (status IN ('needs_review', 'ready', 'blocked', 'approved', 'rejected')),
     decided_by    TEXT,
     decided_at    TEXT,
-    CHECK ((shift_days IS NULL) = (counted_from IS NULL)),
+    CHECK ((shift_amount IS NULL) = (shift_unit IS NULL)),
+    CHECK ((shift_amount IS NULL) = (counted_from IS NULL)),
     CHECK (status NOT IN ('ready', 'approved') OR proposed_date IS NOT NULL),
     CHECK (status NOT IN ('approved', 'rejected') OR decided_by IS NOT NULL)
 ) STRICT;
@@ -142,9 +145,9 @@ CREATE TABLE tickets (
     CHECK (status <> 'created' OR jira_key IS NOT NULL)
 ) STRICT;
 
--- A change leaves "ready" once. Approved and rejected are final.
+-- A change leaves "ready" once. Approved, rejected and blocked are final.
 CREATE TRIGGER changes_decided_once BEFORE UPDATE OF status ON changes
-WHEN OLD.status IN ('approved', 'rejected') OR (NEW.status = 'approved' AND OLD.status <> 'ready')
+WHEN OLD.status IN ('approved', 'rejected', 'blocked') OR (NEW.status = 'approved' AND OLD.status <> 'ready')
 BEGIN SELECT RAISE(ABORT, 'this change cannot move to that status'); END;
 
 CREATE TRIGGER original_date_is_fixed BEFORE UPDATE OF original_date ON order_lines

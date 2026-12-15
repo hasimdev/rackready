@@ -2,7 +2,7 @@
 
 RackReady shows which part is delaying a GPU cluster and what each fix would gain.
 
-Status: in development. The dashboard, date engine, swaps and ranked fixes work and are tested. Reading supplier emails, Slack approval and Jira tickets come next.
+Status: in development. The dashboard, date engine, swaps, ranked fixes and supplier email checks work and are tested. On 40 made-up test emails, Claude read 21 of 23 clear changes correctly, sent all 12 unclear ones to a person and marked no wrong date as ready. Slack approval and Jira tickets come next.
 
 ![The RackReady dashboard, with Dallas optics three weeks late](docs/dashboard.jpg)
 
@@ -24,6 +24,7 @@ All companies, prices, dates and quantities in this repo are made up.
 - [Data model](docs/03-data-model.md)
 - [How go-live dates are worked out](docs/04-date-engine.md)
 - [How fixes are chosen](docs/05-choosing-fixes.md)
+- [How supplier emails are read](docs/06-reading-emails.md)
 
 ## Try it
 
@@ -32,7 +33,9 @@ pip install -r requirements.txt
 streamlit run streamlit_app.py
 ```
 
-Click "Try the demo delay" to make the Dallas optics three weeks late, then add fixes to see what they do. Nothing is saved.
+Click "Try the demo delay" to make the Dallas optics three weeks late, then add fixes to see what they do. Nothing on that page is saved.
+
+On the "Supplier emails" page, pick a test email or paste your own. It works without an account by using simple rules. To read with Claude, copy `.env.example` to `.env` and add an Anthropic API key.
 
 The same dates are available as text with `python -m app.report --delay PO-4417 21`.
 

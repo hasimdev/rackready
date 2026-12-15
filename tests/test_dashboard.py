@@ -1,8 +1,21 @@
 from pathlib import Path
 
+import pytest
+import streamlit as st
 from streamlit.testing.v1 import AppTest
 
-APP = str(Path(__file__).resolve().parent.parent / "streamlit_app.py")
+from app import db
+
+ROOT = Path(__file__).resolve().parent.parent
+APP = str(ROOT / "streamlit_app.py")
+
+
+@pytest.fixture(autouse=True)
+def own_database(tmp_path, monkeypatch):
+    """Tests never touch the database you use yourself."""
+    monkeypatch.setattr(db, "DEFAULT_DB", tmp_path / "test.db")
+    st.cache_resource.clear()
+    st.cache_data.clear()
 
 
 def metrics(at):
@@ -30,3 +43,39 @@ def test_demo_from_delay_to_fixed():
     assert metrics(at)["Cost of chosen fixes"] == "$14,000"
     press(at, "Clear the delay")
     assert metrics(at)["Delay cost"] == "$293,760"
+
+
+def read_email(at, number):
+    at.selectbox(key="sample").select_index(number - 1).run()
+    press(at, "Read email")
+    return " ".join(x.value for x in [*at.markdown, *at.text, *at.code]).replace("\\", "")
+
+
+def test_reading_supplier_emails():
+    at = AppTest.from_file(str(ROOT / "views" / "emails.py"), default_timeout=60).run()
+    assert not at.exception
+    at.button_group[0].set_value("Simple rules").run()
+    text = read_email(at, 1)
+    assert "From 8 Jan 2027 to **29 Jan 2027**, 21 days later" in text and "up by **$397,440**" in text
+    assert "Ready to approve" in text and "Dallas 2" in list(at.dataframe[0].value["Pod"])
+    press(at, "Read email")
+    assert "read before" in at.info[0].value
+    text = read_email(at, 36)
+    assert "Blocked" in text and "lumenar-orders.example isn't a supplier's email domain" in text
+    assert "If you approve" not in " ".join(s.value for s in at.subheader)
+    assert not any("lumenar-orders" in m.value for m in at.markdown)  # markdown would turn it into a link
+    assert "No date change found" in read_email(at, 38)
+    assert len(at.dataframe[-1].value) == 3  # the repeated email is listed once
+
+
+def test_claude_without_a_sign_in_explains_itself(monkeypatch):
+    from app import readers
+
+    def refuse(email):
+        raise readers.ReadFailed("Claude isn't signed in.")
+
+    monkeypatch.setitem(readers.READERS, "Claude", refuse)
+    at = AppTest.from_file(str(ROOT / "views" / "emails.py"), default_timeout=60).run()
+    at.button_group[0].set_value("Claude").run()
+    read_email(at, 1)
+    assert at.error[0].value == "Claude isn't signed in. Nothing was saved."

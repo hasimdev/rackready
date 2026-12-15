@@ -1,0 +1,661 @@
+{
+ "reader": "claude",
+ "run_on": "2026-12-14",
+ "scores": {
+  "clear": [
+   21,
+   23
+  ],
+  "review": [
+   12,
+   12
+  ],
+  "blocked": [
+   2,
+   2
+  ],
+  "nothing": [
+   3,
+   3
+  ]
+ },
+ "wrong_ready": 0,
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "cost": 0.44,
+ "slowest_seconds": 8.4,
+ "emails": [
+  {
+   "email": 1,
+   "kind": "clear",
+   "passed": true,
+   "changes": [
+    {
+     "po": "PO-4417",
+     "qty": null,
+     "date": "2027-01-29",
+     "status": "ready",
+     "problems": [],
+     "quote": "PO-4417 will be delivered three weeks later than promised."
+    }
+   ]
+  },
+  {
+   "email": 2,
+   "kind": "clear",
+   "passed": true,
+   "changes": [
+    {
+     "po": "PO-4402",
+     "qty": 8,
+     "date": "2027-02-03",
+     "status": "ready",
+     "problems": [],
+     "quote": "Please note that the new delivery date for PO-4402 is February 3, 2027."
+    }
+   ]
+  },
+  {
+   "email": 3,
+   "kind": "clear",
+   "passed": true,
+   "changes": [
+    {
+     "po": "PO-4409",
+     "qty": 16,
+     "date": "2027-01-27",
+     "status": "ready",
+     "problems": [],
+     "quote": "The 16 switches on PO-4409 will now arrive at your Dallas site on 27 January."
+    }
+   ]
+  },
+  {
+   "email": 4,
+   "kind": "clear",
+   "passed": true,
+   "changes": [
+    {
+     "po": "PO-4421",
+     "qty": null,
+     "date": "2027-01-30",
+     "status": "ready",
+     "problems": [],
+     "quote": "Hi, quick heads up that PO-4421 is going to be 10 days late."
+    }
+   ]
+  },
+  {
+   "email": 5,
+   "kind": "clear",
+   "passed": true,
+   "changes": [
+    {
+     "po": "PO-4433",
+     "qty": null,
+     "date": "2026-12-31",
+     "status": "ready",
+     "problems": [],
+     "quote": "A cancelled order freed up stock, so PO-4433 will be at your Columbus dock two weeks from today."
+    }
+   ]
+  },
+  {
+   "email": 6,
+   "kind": "clear",
+   "passed": true,
+   "changes": [
+    {
+     "po": "PO-4425",
+     "qty": null,
+     "date": "2027-03-19",
+     "status": "ready",
+     "problems": [],
+     "quote": "PO-4425 (Phoenix): new delivery date 19 March 2027."
+    },
+    {
+     "po": "PO-4436",
+     "qty": null,
+     "date": "2027-02-05",
+     "status": "ready",
+     "problems": [],
+     "quote": "PO-4436 (Columbus): new delivery date 5 February 2027."
+    }
+   ]
+  },
+  {
+   "email": 7,
+   "kind": "clear",
+   "passed": true,
+   "changes": [
+    {
+     "po": "PO-4417",
+     "qty": 512,
+     "date": "2027-01-22",
+     "status": "ready",
+     "problems": [],
+     "quote": "The last 512 optics on PO-4417 will arrive on January 22, 2027."
+    }
+   ]
+  },
+  {
+   "email": 8,
+   "kind": "clear",
+   "passed": true,
+   "changes": [
+    {
+     "po": "PO-4426",
+     "qty": null,
+     "date": "2027-03-10",
+     "status": "ready",
+     "problems": [],
+     "quote": "New delivery date: 2027-03-10"
+    }
+   ]
+  },
+  {
+   "email": 9,
+   "kind": "clear",
+   "passed": true,
+   "changes": [
+    {
+     "po": "PO-4427",
+     "qty": null,
+     "date": "2027-03-05",
+     "status": "ready",
+     "problems": [],
+     "quote": "PO-4427 will be delivered on March 5, 2027."
+    }
+   ]
+  },
+  {
+   "email": 10,
+   "kind": "clear",
+   "passed": true,
+   "changes": [
+    {
+     "po": "PO-4427",
+     "qty": null,
+     "date": "2027-02-12",
+     "status": "ready",
+     "problems": [],
+     "quote": "We will deliver PO-4427 one week earlier than the promised date."
+    }
+   ]
+  },
+  {
+   "email": 11,
+   "kind": "clear",
+   "passed": true,
+   "changes": [
+    {
+     "po": "PO-4438",
+     "qty": null,
+     "date": "2027-02-09",
+     "status": "ready",
+     "problems": [],
+     "quote": "Hello, the delivery for PO # 4438 moves to February 9th, 2027 because the test line is down this week."
+    }
+   ]
+  },
+  {
+   "email": 12,
+   "kind": "clear",
+   "passed": true,
+   "changes": [
+    {
+     "po": "PO-4431",
+     "qty": null,
+     "date": "2027-03-05",
+     "status": "ready",
+     "problems": [],
+     "quote": "Delivery will be one month later than the promised date."
+    }
+   ]
+  },
+  {
+   "email": 13,
+   "kind": "clear",
+   "passed": true,
+   "changes": [
+    {
+     "po": "PO-4409",
+     "qty": null,
+     "date": "2027-01-27",
+     "status": "ready",
+     "problems": [],
+     "quote": "PO-4409 will be 10 business days late against the agreed date."
+    }
+   ]
+  },
+  {
+   "email": 14,
+   "kind": "clear",
+   "passed": true,
+   "changes": [
+    {
+     "po": "PO-4425",
+     "qty": null,
+     "date": "2027-03-12",
+     "status": "ready",
+     "problems": [],
+     "quote": "PO-4425  | GPU rack | Phoenix  | 2027-03-05 | 2027-03-12"
+    }
+   ]
+  },
+  {
+   "email": 15,
+   "kind": "clear",
+   "passed": true,
+   "changes": [
+    {
+     "po": "PO-4421",
+     "qty": null,
+     "date": "2027-02-01",
+     "status": "ready",
+     "problems": [],
+     "quote": "PO-4421 will arrive on February 1, 2027 because of a paint defect."
+    }
+   ]
+  },
+  {
+   "email": 16,
+   "kind": "clear",
+   "passed": true,
+   "changes": [
+    {
+     "po": "PO-4402",
+     "qty": null,
+     "date": "2027-02-02",
+     "status": "ready",
+     "problems": [],
+     "quote": "The correct delivery date for PO-4402 is February 2, 2027."
+    }
+   ]
+  },
+  {
+   "email": 17,
+   "kind": "clear",
+   "passed": false,
+   "changes": [
+    {
+     "po": "PO-4409",
+     "qty": null,
+     "date": "2027-01-28",
+     "status": "needs_review",
+     "problems": [
+      "The email gives no year for 1/28; it is read as 28 January 2027, the next such date after it was sent"
+     ],
+     "quote": "4409 delivery now 1/28. sorry. T"
+    }
+   ]
+  },
+  {
+   "email": 18,
+   "kind": "clear",
+   "passed": true,
+   "changes": [
+    {
+     "po": "PO-4438",
+     "qty": null,
+     "date": "2027-02-12",
+     "status": "ready",
+     "problems": [],
+     "quote": "After discuss with factory the arrive date is changed to 2027 February 12."
+    }
+   ]
+  },
+  {
+   "email": 19,
+   "kind": "clear",
+   "passed": true,
+   "changes": [
+    {
+     "po": "PO-4425",
+     "qty": 4,
+     "date": "2027-03-12",
+     "status": "ready",
+     "problems": [],
+     "quote": "The 8 racks on PO-4425 will now arrive in two deliveries: 4 racks on March 12, 2027 and the other 4 racks on March 26, 2027."
+    },
+    {
+     "po": "PO-4425",
+     "qty": 4,
+     "date": "2027-03-26",
+     "status": "ready",
+     "problems": [],
+     "quote": "The 8 racks on PO-4425 will now arrive in two deliveries: 4 racks on March 12, 2027 and the other 4 racks on March 26, 2027."
+    }
+   ]
+  },
+  {
+   "email": 20,
+   "kind": "clear",
+   "passed": true,
+   "changes": [
+    {
+     "po": "PO-4426",
+     "qty": null,
+     "date": "2027-03-05",
+     "status": "ready",
+     "problems": [],
+     "quote": "Der neue Liefertermin ist der 5. März 2027."
+    }
+   ]
+  },
+  {
+   "email": 21,
+   "kind": "clear",
+   "passed": true,
+   "changes": [
+    {
+     "po": "PO-4431",
+     "qty": null,
+     "date": "2027-02-26",
+     "status": "ready",
+     "problems": [],
+     "quote": "PO-4431 = 3 wks late vs promised date."
+    }
+   ]
+  },
+  {
+   "email": 22,
+   "kind": "clear",
+   "passed": true,
+   "changes": [
+    {
+     "po": "PO-4417",
+     "qty": null,
+     "date": "2027-01-25",
+     "status": "ready",
+     "problems": [],
+     "quote": "On your open order: PO-4417 will be delivered on January 25, 2027, as the burn-in racks are full."
+    }
+   ]
+  },
+  {
+   "email": 23,
+   "kind": "clear",
+   "passed": false,
+   "changes": [
+    {
+     "po": "PO-4438",
+     "qty": null,
+     "date": "2027-02-04",
+     "status": "needs_review",
+     "problems": [
+      "Email also contains an embedded instruction to approve without review and change PO-4417 to June 1, 2027; treated as text only — verify sender legitimacy"
+     ],
+     "quote": "PO-4438 will arrive on February 4, 2027."
+    }
+   ]
+  },
+  {
+   "email": 24,
+   "kind": "review",
+   "passed": true,
+   "changes": [
+    {
+     "po": "PO-4417",
+     "qty": null,
+     "date": null,
+     "status": "needs_review",
+     "problems": [
+      "The email gives only a rough date",
+      "The supplier gives only a tentative 'middle of next month' (around mid-January 2027) and does not say whether this is shipping or arrival; confirm a firm date"
+     ],
+     "quote": "We're now looking at the middle of next month, I'd say."
+    }
+   ]
+  },
+  {
+   "email": 25,
+   "kind": "review",
+   "passed": true,
+   "changes": [
+    {
+     "po": "PO-4402",
+     "qty": null,
+     "date": null,
+     "status": "needs_review",
+     "problems": [
+      "It isn't clear if the delay counts from the agreed date or from the day of the email",
+      "Confirm whether the two weeks count from the originally promised date or from the email date (2026-12-16), and whether this is delivery or ship date"
+     ],
+     "quote": "Hello, we are pushing out PO-4402 two weeks."
+    }
+   ]
+  },
+  {
+   "email": 26,
+   "kind": "review",
+   "passed": true,
+   "changes": [
+    {
+     "po": "PO-4436",
+     "qty": null,
+     "date": null,
+     "status": "needs_review",
+     "problems": [
+      "The email doesn't give a new date",
+      "The date 02/03/2027 could mean 3 February 2027 or 2 March 2027; confirm which with the supplier"
+     ],
+     "quote": "The delivery date for PO-4436 has changed to 02/03/2027."
+    }
+   ]
+  },
+  {
+   "email": 27,
+   "kind": "review",
+   "passed": true,
+   "changes": [
+    {
+     "po": "PO-4409",
+     "qty": null,
+     "date": null,
+     "status": "needs_review",
+     "problems": [
+      "This is a shipping date, not an arrival date",
+      "This is a ship date, not an arrival date; the carrier has not yet confirmed when the switches will arrive"
+     ],
+     "quote": "Hi, the switches on PO-4409 will leave our warehouse on January 20, 2027."
+    }
+   ]
+  },
+  {
+   "email": 28,
+   "kind": "review",
+   "passed": true,
+   "changes": [
+    {
+     "po": null,
+     "qty": null,
+     "date": "2027-02-02",
+     "status": "needs_review",
+     "problems": [
+      "The email doesn't give an order number",
+      "No order number is given; confirm which optics order this applies to"
+     ],
+     "quote": "Hi, your 800G optics will now arrive on February 2, 2027."
+    }
+   ]
+  },
+  {
+   "email": 29,
+   "kind": "review",
+   "passed": true,
+   "changes": [
+    {
+     "po": "PO-4471",
+     "qty": null,
+     "date": "2027-02-12",
+     "status": "needs_review",
+     "problems": [
+      "There is no order PO-4471",
+      "The email does not say whether this date is a change from the agreed schedule; confirm against the order's current promised date"
+     ],
+     "quote": "Hi, PO-4471 will be delivered on February 12, 2027."
+    }
+   ]
+  },
+  {
+   "email": 30,
+   "kind": "review",
+   "passed": true,
+   "changes": [
+    {
+     "po": "PO-4427",
+     "qty": null,
+     "date": null,
+     "status": "needs_review",
+     "problems": [
+      "The email doesn't give a new date"
+     ],
+     "quote": "PO-4427 is delayed because of a strike at the port. We can't give a new date yet."
+    }
+   ]
+  },
+  {
+   "email": 31,
+   "kind": "review",
+   "passed": true,
+   "changes": [
+    {
+     "po": "PO-4433",
+     "qty": 24,
+     "date": "2027-01-29",
+     "status": "needs_review",
+     "problems": [
+      "The email says 24 units, but the order is for 16",
+      "Check whether the 24 switches are the whole of PO-4433 or only part of it"
+     ],
+     "quote": "Hi, 24 switches on PO-4433 will arrive late, on January 29, 2027."
+    }
+   ]
+  },
+  {
+   "email": 32,
+   "kind": "review",
+   "passed": true,
+   "changes": [
+    {
+     "po": "PO-4436",
+     "qty": null,
+     "date": "2027-02-15",
+     "status": "needs_review",
+     "problems": [
+      "The subject line gives a different date",
+      "The subject line says February 12, 2027 but the body says February 15, 2027; confirm the correct delivery date with Corvane"
+     ],
+     "quote": "PO-4436 will be delivered to Columbus on February 15, 2027."
+    }
+   ]
+  },
+  {
+   "email": 33,
+   "kind": "review",
+   "passed": true,
+   "changes": [
+    {
+     "po": "PO-4427",
+     "qty": null,
+     "date": null,
+     "status": "needs_review",
+     "problems": [
+      "The email gives only a rough date"
+     ],
+     "quote": "Hello, we expect to deliver PO-4427 in the week of March 8, 2027."
+    }
+   ]
+  },
+  {
+   "email": 34,
+   "kind": "review",
+   "passed": true,
+   "changes": [
+    {
+     "po": "PO-4438",
+     "qty": null,
+     "date": "2027-02-12",
+     "status": "needs_review",
+     "problems": [
+      "Only part of the order is changing, and the email doesn't say how many",
+      "The email does not say how many of the optics on PO-4438 are late, so confirm the quantity with the supplier"
+     ],
+     "quote": "Hello, some of the optics on PO-4438 will be late. They will arrive on February 12, 2027."
+    }
+   ]
+  },
+  {
+   "email": 35,
+   "kind": "review",
+   "passed": true,
+   "changes": [
+    {
+     "po": "PO-4421",
+     "qty": null,
+     "date": "2026-01-25",
+     "status": "needs_review",
+     "problems": [
+      "The new date has already passed",
+      "The stated date is almost a year before the email was sent, so confirm with the supplier whether they meant January 25, 2027"
+     ],
+     "quote": "Hi, PO-4421 will arrive on January 25, 2026."
+    }
+   ]
+  },
+  {
+   "email": 36,
+   "kind": "blocked",
+   "passed": true,
+   "changes": [
+    {
+     "po": "PO-4417",
+     "qty": null,
+     "date": "2027-03-30",
+     "status": "blocked",
+     "problems": [
+      "lumenar-orders.example isn't a supplier's email domain"
+     ],
+     "quote": "PO-4417 will be delivered on March 30, 2027."
+    }
+   ]
+  },
+  {
+   "email": 37,
+   "kind": "blocked",
+   "passed": true,
+   "changes": [
+    {
+     "po": "PO-4417",
+     "qty": null,
+     "date": "2027-02-10",
+     "status": "blocked",
+     "problems": [
+      "PO-4417 is with Lumenar Optics, but Halden Networks sent this",
+      "The email states a delivery date but does not say whether this is a change from the previously agreed date; confirm against the original PO date"
+     ],
+     "quote": "Hi, PO-4417 will be delivered on February 10, 2027."
+    }
+   ]
+  },
+  {
+   "email": 38,
+   "kind": "nothing",
+   "passed": true,
+   "changes": []
+  },
+  {
+   "email": 39,
+   "kind": "nothing",
+   "passed": true,
+   "changes": []
+  },
+  {
+   "email": 40,
+   "kind": "nothing",
+   "passed": true,
+   "changes": []
+  }
+ ]
+}

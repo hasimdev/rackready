@@ -32,6 +32,8 @@ Three tables stand alone: `settings`, `install_steps` and `history`.
 | The PO number in `changes` has no link to `order_lines` | A supplier can quote a number that doesn't exist. We need to store that and flag it. |
 | A change and its ticket have separate statuses | If Jira fails, the approval is still saved |
 | `tickets` uses the change ID as its key | The database can't hold two tickets for one change |
+| A change from a wrong sender is "blocked" for good | Nobody can approve a fake email, even by mistake |
+| A delay is stored as a number and a unit, such as 3 weeks | Code works out the date, and we can show what the supplier wrote |
 | A change can be approved only from "ready", and only once | The rule holds even if the app has a bug |
 | `history` rows can't be edited or deleted through the database | The record of who decided what stays complete |
 | A milestone has a `done` mark | A date in the past doesn't prove the work was finished |
