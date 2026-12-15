@@ -100,6 +100,7 @@ def load_state(con: sqlite3.Connection) -> State:
         c.on_hand[r["part_id"]] = r["qty"]
         if r["reserved_qty"]:
             c.reserved[r["part_id"]] = r["reserved_qty"]
+            c.reserved_reason[r["part_id"]] = r["reserved_reason"]
     for r in rows("SELECT m.*, json_group_array(p.pod_number) AS pods FROM milestones m "
                   "JOIN milestone_pods p ON p.milestone_id = m.id GROUP BY m.id ORDER BY m.rowid"):
         clusters[r["cluster_id"]].gates.append(Gate(

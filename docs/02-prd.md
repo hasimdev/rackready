@@ -70,10 +70,14 @@ The product measure is the share of pods that go live by their target date. Vers
 
 **R5. Swaps.** As a planner, I can see when another site could give us parts now and be paid back from our late order.
 - A swap includes the days the parts spend in transit.
-- A swap never makes the giving site late.
+- A swap never makes the giving site late. If the full amount would, a smaller swap is tried.
 - Stock marked as reserved is never offered.
+- Each site that can't help is listed with the reason.
 
 **R6. Ranked fixes.** As an infrastructure lead, I can compare fixes by the delay cost they save, less what they cost.
+- A fix is a swap or a faster delivery of the late order.
+- A fix that costs more than it saves isn't shown.
+- I can add fixes to a plan one at a time, and the list updates after each one.
 
 ### Should have
 

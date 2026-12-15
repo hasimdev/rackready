@@ -2,7 +2,9 @@
 
 RackReady shows which part is delaying a GPU cluster and what each fix would gain.
 
-Status: in development. The PRD, database and date engine are done and tested. Swaps and ranked fixes are next, and there is no user interface yet.
+Status: in development. The dashboard, date engine, swaps and ranked fixes work and are tested. Reading supplier emails, Slack approval and Jira tickets come next.
+
+![The RackReady dashboard, with Dallas optics three weeks late](docs/dashboard.jpg)
 
 All companies, prices, dates and quantities in this repo are made up.
 
@@ -21,15 +23,17 @@ All companies, prices, dates and quantities in this repo are made up.
 - [PRD](docs/02-prd.md)
 - [Data model](docs/03-data-model.md)
 - [How go-live dates are worked out](docs/04-date-engine.md)
+- [How fixes are chosen](docs/05-choosing-fixes.md)
 
 ## Try it
 
 ```bash
 pip install -r requirements.txt
-python -m app.report
-python -m app.report --delay PO-4417 21
+streamlit run streamlit_app.py
 ```
 
-The second report shows what happens if an order is 21 days late. It doesn't save anything.
+Click "Try the demo delay" to make the Dallas optics three weeks late, then add fixes to see what they do. Nothing is saved.
+
+The same dates are available as text with `python -m app.report --delay PO-4417 21`.
 
 Built with Claude Code.

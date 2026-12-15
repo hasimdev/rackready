@@ -40,6 +40,7 @@ class Cluster(BaseModel):
     gates: list[Gate] = Field(default_factory=list)
     on_hand: dict[str, int] = Field(default_factory=dict)
     reserved: dict[str, int] = Field(default_factory=dict)   # on hand, but may not be moved
+    reserved_reason: dict[str, str] = Field(default_factory=dict)
 
     def can_give(self, part: str) -> int:
         return self.on_hand.get(part, 0) - self.reserved.get(part, 0)
@@ -62,18 +63,6 @@ class PoLine(BaseModel):
     moved_by_us: bool = False  # stock in transit between our sites: no supplier risk
 
 
-class Alternate(BaseModel):
-    """An approved second source that can be bought now."""
-    id: str
-    part: str
-    supplier: str
-    name: str
-    qty: int
-    lead_days: int
-    requal_days: int
-    unit_premium: float
-
-
 class InstallStep(BaseModel):
     name: str
     days: int
@@ -87,7 +76,6 @@ class State(BaseModel):
     suppliers: dict[str, Supplier]
     clusters: dict[str, Cluster]
     lines: list[PoLine]
-    alternates: list[Alternate] = Field(default_factory=list)
 
     @property
     def install_days(self) -> int:
