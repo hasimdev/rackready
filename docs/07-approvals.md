@@ -63,7 +63,7 @@ Each of these has a test except stopping the worker, which follows from keeping 
 
 Use a workspace of your own, not your employer's.
 
-1. Create a public channel called `rackready`.
+1. Create a public channel called `supply-changes`. It can't be called `rackready`, because the app takes that name. If the channel is private, send `/invite @RackReady` in it once the app is installed.
 2. Go to [api.slack.com/apps](https://api.slack.com/apps), choose **Create New App**, then **From a manifest**. Pick your workspace and paste in [setup/slack-manifest.yaml](../setup/slack-manifest.yaml).
 3. Choose **Install to Workspace**. Copy the **Bot User OAuth Token**, which starts with `xoxb-`.
 4. Under **Basic Information > App-Level Tokens**, generate a token with the `connections:write` scope. It starts with `xapp-`.

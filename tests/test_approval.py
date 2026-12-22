@@ -355,11 +355,13 @@ def test_from_card_to_ticket(path, con, slack, jira):
     assert len(slack.calls) == before
 
 
-def test_slack_being_down_loses_nothing(path, con, slack):
+def test_slack_being_down_loses_nothing(path, con, slack, caplog):
     desk = make_desk(path)
     arrive(con, 1)
     slack.down = True
     desk.sync()
+    desk.sync()
+    assert len(caplog.records) == 1 and "service_unavailable" in caplog.text   # said once, not every round
     slack.down = False
     desk.sync()
     assert len(slack.sent("chat.postMessage")) == 1

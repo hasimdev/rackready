@@ -59,11 +59,20 @@ def load_jira() -> Jira | None:
                 os.environ.get("JIRA_ISSUE_TYPE", "").strip() or "Task")
 
 
+def explain_slack(e: Exception) -> str:
+    reply = getattr(e, "response", None)
+    code = reply.get("error") if reply is not None and hasattr(reply, "get") else None
+    return {"channel_not_found": "There is no public channel with the name in SLACK_CHANNEL (or SLACK_TPM).",
+            "not_in_channel": "Invite the app to the channel first.",
+            "invalid_auth": "The bot token isn't valid."}.get(code, f"{code or e}.")
+
+
 class Desk:
     """Keeps Slack matching the database."""
 
     def __init__(self, client, settings: Settings, jira: Jira | None, path=None):
         self.client, self.settings, self.jira, self.path = client, settings, jira, path or db.DEFAULT_DB
+        self._trouble: dict[int, str] = {}  # last problem logged for each change, so it isn't repeated every round
         self._lock = threading.Lock()  # a click and the timer must not both post the same card
 
     def open(self):
@@ -85,8 +94,12 @@ class Desk:
         """Trouble with one message must not hold up the others. It stays different, so the next round tries it again."""
         try:
             send(con, state, decisions.get(con, change_id))
+            self._trouble.pop(change_id, None)
         except SLACK_TROUBLE as e:
-            log.warning("Slack didn't take the message for change %s: %s", change_id, e)
+            text = explain_slack(e)
+            if self._trouble.get(change_id) != text:
+                log.warning("Slack didn't take the message for change %s. %s It will keep trying.", change_id, text)
+            self._trouble[change_id] = text
 
     def _card(self, con, state, c) -> None:
         ticket = con.execute("SELECT * FROM tickets WHERE change_id = ?", (c["id"],)).fetchone()
