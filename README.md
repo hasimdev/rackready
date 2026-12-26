@@ -2,7 +2,7 @@
 
 RackReady shows which part is delaying a GPU cluster and what each fix would gain.
 
-Status: in development. The dashboard, date engine, swaps, ranked fixes and supplier email checks work and are tested. On 40 made-up test emails, Claude read 21 of 23 clear changes correctly, sent all 12 unclear ones to a person and marked no wrong date as ready. Slack approval works in a real workspace. Jira tickets are built, and so far tested only against a stand-in for Jira.
+Status: in development. The dashboard, date engine, swaps, ranked fixes and supplier email checks work and are tested. On 40 made-up test emails, Claude read 21 of 23 clear changes correctly, sent all 12 unclear ones to a person and marked no wrong date as ready. Approving a change in Slack updates the plan and creates a Jira ticket, tested with a real Slack workspace and Jira site.
 
 ![The RackReady dashboard, with Dallas optics three weeks late](docs/dashboard.jpg)
 
