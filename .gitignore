@@ -7,4 +7,4 @@ __pycache__/
 .streamlit/secrets.toml
 
 # Working notes, not part of the public project
-docs/00-*.md
+docs/00-*

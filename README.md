@@ -12,15 +12,7 @@ This is a portfolio project. All companies, prices, dates, quantities and emails
 
 ## How it works
 
-```mermaid
-flowchart LR
-    A[Supplier email] --> B[Claude finds the order,<br/>the change and the quote]
-    B --> C[Code checks it and<br/>works out the date]
-    C --> D[A planner approves<br/>in Slack]
-    D --> E[Plan and delay cost update]
-    D --> F[Jira ticket]
-    E --> G[Fixes ranked by<br/>money saved]
-```
+<img src="docs/workflow.png" width="620" alt="Workflow: Claude finds the order and the change in a supplier email, Python checks it and works out the date, a planner approves it in Slack, and SQLite saves it. A Jira ticket, a Slack message and the dashboard follow.">
 
 Claude reads, code calculates and a person decides. That split is the main design choice:
 
