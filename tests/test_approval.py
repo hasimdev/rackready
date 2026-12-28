@@ -435,3 +435,23 @@ def test_clicks_through_the_slack_library(path, con, slack):
         assert press("approve", buttons(update)["approve"]).status == 200
     assert one(con, "SELECT count(*) FROM tickets") == 1 and lines(con, "PO-4402")[0][2] == "2027-01-29"
     assert "already done" in slack.sent("chat.postEphemeral")[-1]["text"]
+
+
+def test_the_worker_starts_when_jira_is_down_but_not_when_settings_are_wrong():
+    from app.slack_app import jira_status
+
+    def answering(code):
+        return Jira("https://x.example", "a@x.example", "t", "RR",
+                    transport=httpx.MockTransport(lambda r: httpx.Response(code, json={"name": "RackReady"})))
+
+    def unreachable(request):
+        raise httpx.ConnectError("no network")
+
+    assert jira_status(answering(200)) == "Jira: signed in, project RackReady"
+    for code in (429, 500, 503):
+        assert "tickets will wait" in jira_status(answering(code))
+    assert "tickets will wait" in jira_status(Jira("https://x.example", "a@x.example", "t", "RR",
+                                                   transport=httpx.MockTransport(unreachable)))
+    for code in (401, 403, 404):
+        with pytest.raises(JiraError):
+            jira_status(answering(code))

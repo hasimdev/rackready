@@ -26,7 +26,7 @@ from slack_sdk.errors import SlackClientError
 
 from . import cards, db, decisions
 from .decisions import NotAllowed
-from .jira import Jira, JiraError, work_tickets
+from .jira import Jira, JiraDown, JiraError, work_tickets
 
 log = logging.getLogger("rackready")
 SLACK_TROUBLE = (SlackClientError, OSError, httpx.HTTPError)
@@ -57,6 +57,16 @@ def load_jira() -> Jira | None:
         raise SystemExit(f"Missing from the .env file: {', '.join(missing)}")
     return Jira(values["BASE_URL"], values["EMAIL"], values["API_TOKEN"], values["PROJECT_KEY"],
                 os.environ.get("JIRA_ISSUE_TYPE", "").strip() or "Task")
+
+
+def jira_status(jira: Jira | None) -> str:
+    """One line for the start-up check. Wrong settings raise JiraError. An outage doesn't, because tickets can wait."""
+    if not jira:
+        return "Jira: not set up, so tickets will wait"
+    try:
+        return f"Jira: signed in, project {jira.check()}"
+    except JiraDown as e:
+        return f"Jira: not available right now, so tickets will wait. {e}"
 
 
 def explain_slack(e: Exception) -> str:
@@ -238,7 +248,7 @@ def main() -> int:
         print(f"Slack: signed in to {me['team']} as {me['user']}")
         bolt.client.apps_connections_open(app_token=settings.app_token)
         print("Slack: button clicks can reach this computer")
-        print(f"Jira: signed in, project {jira.check()}" if jira else "Jira: not set up, so tickets will wait")
+        print(jira_status(jira))
     except SLACK_TROUBLE as e:
         print(f"Slack didn't accept the sign-in: {getattr(e, 'response', {}).get('error') if getattr(e, 'response', None) else e}")
         return 1

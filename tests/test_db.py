@@ -102,3 +102,16 @@ def test_bad_file_names_the_line_and_leaves_no_database(tmp_path):
     with pytest.raises(db.BadData, match=r"order_lines.csv, line 4"):
         db.create(target, folder)
     assert not target.exists()
+
+
+def test_each_demo_starts_from_the_sample_data(tmp_path):
+    from app import demo
+    path = demo.fresh(tmp_path / "demo.db")
+    con = db.connect(path)
+    with con:
+        con.execute("UPDATE order_lines SET promised_date = '2027-01-29' WHERE po_number = 'PO-4417'")
+    con.close()
+    con = db.connect(demo.fresh(path))
+    assert con.execute("SELECT promised_date FROM order_lines WHERE po_number = 'PO-4417'").fetchone()[0] == "2027-01-08"
+    con.close()
+    assert demo.DEMO_DB != db.DEFAULT_DB

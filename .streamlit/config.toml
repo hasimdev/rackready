@@ -17,3 +17,9 @@ backgroundColor = "#191919"
 secondaryBackgroundColor = "#242424"
 textColor = "#efefef"
 borderColor = "#3a3a3a"
+
+[client]
+toolbarMode = "minimal"
+
+[server]
+address = "localhost"  # keeps the dashboard, and your API key, off the local network

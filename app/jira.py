@@ -18,6 +18,10 @@ class JiraError(Exception):
     pass
 
 
+class JiraDown(JiraError):
+    """Jira is unreachable or busy. Nothing is wrong with the settings, so trying again later should work."""
+
+
 class Jira:
     """Jira Cloud, REST API version 3, signed in with an API token."""
 
@@ -31,9 +35,10 @@ class Jira:
         try:
             reply = self._http.request(method, f"/rest/api/3/{path}", **kwargs)
         except httpx.HTTPError as e:
-            raise JiraError(f"Couldn't reach Jira ({type(e).__name__})") from e
+            raise JiraDown(f"Couldn't reach Jira ({type(e).__name__})") from e
         if reply.is_error:
-            raise JiraError(_explain(reply))
+            busy = reply.status_code == 429 or reply.status_code >= 500
+            raise (JiraDown if busy else JiraError)(_explain(reply))
         try:
             return reply.json()
         except ValueError as e:
