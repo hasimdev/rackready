@@ -60,6 +60,8 @@ Run the tests with `python -m pytest`.
 | [Choosing fixes](docs/05-choosing-fixes.md) | Swaps, faster delivery and how they are ranked |
 | [Reading emails](docs/06-reading-emails.md) | Checks, test emails and scores |
 | [Approvals](docs/07-approvals.md) | Slack and Jira, and what happens when they fail |
+| [System design](docs/08-system-design.md) | How it fits together, and what would change for 100 customers |
+| [Decision records](docs/09-decisions.md) | Eight design choices, what each one costs and what would change my mind |
 
 ## What I don't know yet
 
